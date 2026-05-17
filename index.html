@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Woordenschat & Vul-in — Les 1-9</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    padding: 24px 14px 60px;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  h1 { color: #1a7a3e; font-size: 24px; margin-bottom: 4px; }
+  .subtitle { color: #666; margin-bottom: 18px; font-size: 14px; }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e0e0e0;
+  }
+  .tab {
+    background: none;
+    border: none;
+    padding: 11px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab:hover { color: #1a7a3e; }
+  .tab.active { color: #1a7a3e; border-bottom-color: #1a7a3e; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .header-bar {
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .topic-badge {
+    background: #e8f3ec;
+    color: #1a7a3e;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .stats { font-size: 13px; color: #666; }
+
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: #1a7a3e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn:hover:not(:disabled) { background: #15642f; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { background: #bbb; cursor: not-allowed; }
+  .btn.secondary {
+    background: #fff;
+    color: #1a7a3e;
+    border: 2px solid #1a7a3e;
+  }
+  .btn.secondary:hover:not(:disabled) { background: #f0f8f3; }
+
+  /* ===== VOCAB TRAINER ===== */
+  .vocab-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px 26px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .vocab-progress {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 18px;
+  }
+  .vocab-progress-bar {
+    height: 6px;
+    background: #e8e8e8;
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .vocab-progress-fill {
+    height: 100%;
+    background: #1a7a3e;
+    width: 0%;
+    transition: width 0.3s;
+  }
+  .english-word {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a7a3e;
+    margin: 16px 0 6px;
+  }
+  .word-type {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 22px;
+    font-style: italic;
+  }
+  .vocab-input {
+    width: 100%;
+    max-width: 380px;
+    padding: 13px 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 18px;
+    font-family: inherit;
+    text-align: center;
+    transition: border-color 0.15s;
+  }
+  .vocab-input:focus { outline: none; border-color: #1a7a3e; }
+  .vocab-input.correct { border-color: #1a7a3e; background: #e8f7ec; color: #1a7a3e; }
+  .vocab-input.incorrect { border-color: #d63638; background: #fdeaea; color: #d63638; }
+  .vocab-feedback {
+    margin-top: 16px;
+    font-size: 16px;
+    min-height: 28px;
+  }
+  .vocab-feedback .correct-answer {
+    color: #1a7a3e;
+    font-weight: 700;
+  }
+  .vocab-feedback .wrong-note { color: #d63638; }
+  .vocab-buttons {
+    margin-top: 22px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .vocab-score {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #555;
+  }
+  .lesson-filter {
+    margin-bottom: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .lesson-filter label { font-size: 13px; color: #555; }
+  .lesson-filter select {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+  }
+
+  /* ===== GAP FILL ===== */
+  .topic-picker {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .topic-picker label { font-size: 13px; color: #555; }
+  .topic-picker select {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    flex: 1;
+    min-width: 200px;
+  }
+  .difficulty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+  }
+  .difficulty label { font-size: 13px; }
+  .difficulty input { width: 110px; }
+
+  .text-block {
+    background: #fff;
+    padding: 22px 26px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    font-size: 16px;
+  }
+  .text-block p { margin-bottom: 10px; }
+
+  .gap-input {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid #aaa;
+    background: #f3f3f3;
+    padding: 1px 7px;
+    font-size: 15px;
+    font-family: inherit;
+    border-radius: 3px 3px 0 0;
+    text-align: left;
+    vertical-align: baseline;
+    margin: 0 1px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .gap-input:focus { outline: none; border-bottom-color: #1a7a3e; background: #fff; }
+  .gap-input.correct { background: #e8f7ec; border-bottom-color: #1a7a3e; color: #1a7a3e; font-weight: 600; }
+  .gap-input.incorrect { background: #fdeaea; border-bottom-color: #d63638; color: #d63638; font-weight: 600; text-decoration: line-through; }
+  .gap-correction {
+    display: inline-block;
+    color: #1a7a3e;
+    font-weight: 600;
+    background: #e8f7ec;
+    padding: 0px 7px;
+    border-radius: 3px;
+    margin-left: 3px;
+    font-size: 14px;
+  }
+  .hint-letter { color: #888; font-size: 13px; margin-right: 1px; user-select: none; }
+
+  .result-bar {
+    background: #fff;
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    display: none;
+    text-align: center;
+  }
+  .result-bar.show { display: block; }
+  .result-bar h3 { color: #1a7a3e; margin-bottom: 6px; font-size: 20px; }
+  .result-bar .score { font-size: 32px; font-weight: 700; color: #1a7a3e; margin: 8px 0; }
+  .result-bar .score.bad { color: #d63638; }
+  .result-bar .score.medium { color: #e07b00; }
+  .result-bar .pct { font-size: 16px; color: #666; margin-bottom: 10px; }
+
+  @media (max-width: 600px) {
+    .gap-input { font-size: 14px; }
+    .text-block { font-size: 14.5px; padding: 16px; line-height: 1.85; }
+    h1 { font-size: 20px; }
+    .english-word { font-size: 24px; }
+    .tab { padding: 10px 12px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Woordenschat & Vul-in — Les 1-9</h1>
+    <p class="subtitle">Oefen je woorden (Engels → Nederlands) en vul de gaten in de boekteksten.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-target="vocab">📖 Woorden oefenen</button>
+      <button class="tab" data-target="gapfill">✏️ Vul-in teksten</button>
+    </div>
+
+    <!-- ============ VOCAB TRAINER ============ -->
+    <div class="panel active" id="vocab">
+      <div class="lesson-filter">
+        <label for="vocabLesson">Lessen:</label>
+        <select id="vocabLesson">
+          <option value="all">Alle lessen (1-9)</option>
+          <option value="1">Les 1</option>
+          <option value="2">Les 2</option>
+          <option value="3">Les 3</option>
+          <option value="4">Les 4</option>
+          <option value="5">Les 5</option>
+          <option value="6">Les 6</option>
+          <option value="7">Les 7</option>
+          <option value="8">Les 8</option>
+          <option value="9">Les 9</option>
+          <option value="89">Les 8 + 9 (nieuw)</option>
+        </select>
+        <button class="btn secondary" id="restartVocab">Opnieuw beginnen</button>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-progress">
+          <span id="vocabCounter">Woord 1</span>
+          <div class="vocab-progress-bar"><div class="vocab-progress-fill" id="vocabFill"></div></div>
+        </div>
+        <div class="word-type" id="wordType">het Engelse woord</div>
+        <div class="english-word" id="englishWord">...</div>
+        <input type="text" class="vocab-input" id="vocabInput" placeholder="Typ het Nederlandse woord..." autocomplete="off" spellcheck="false" />
+        <div class="vocab-feedback" id="vocabFeedback"></div>
+        <div class="vocab-buttons">
+          <button class="btn" id="vocabCheck">Controleer</button>
+          <button class="btn secondary" id="vocabSkip">Overslaan</button>
+        </div>
+        <div class="vocab-score" id="vocabScore">Goed: 0 · Fout: 0</div>
+      </div>
+    </div>
+
+    <!-- ============ GAP FILL ============ -->
+    <div class="panel" id="gapfill">
+      <div class="header-bar">
+        <div>
+          <div class="topic-badge" id="topicBadge">Laden...</div>
+          <div class="stats" id="gapStats" style="margin-top:4px;">Vul alle gaten in</div>
+        </div>
+        <div class="controls">
+          <button class="btn secondary" id="checkBtn">Controleer</button>
+          <button class="btn" id="newBtn">Nieuwe oefening</button>
+        </div>
+      </div>
+
+      <div class="topic-picker">
+        <select id="topicSelect">
+          <option value="random">🎲 Willekeurige les</option>
+        </select>
+        <div class="difficulty">
+          <label for="difficulty">Gaten:</label>
+          <input type="range" id="difficulty" min="10" max="40" value="20" />
+          <span id="difficultyValue">20</span>
+        </div>
+      </div>
+
+      <div class="text-block" id="textBlock">Laden...</div>
+
+      <div class="result-bar" id="resultBar">
+        <h3 id="resultTitle">Klaar!</h3>
+        <div class="score" id="resultScore">0 / 0</div>
+        <div class="pct" id="resultPct">0%</div>
+        <button class="btn" id="newAfterBtn">Nog een oefening</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ===================================================================
+   VOCABULARY — all words from Les 1-9 (textbook word lists)
+   Format: { en: 'english', nl: 'dutch', alt: ['alternatives'], lesson: N, type: 'de/het/werkwoord/...' }
+   =================================================================== */
+const vocabulary = [
+  // ---- LES 1 ----
+  { en:'lesson / class', nl:'les', type:'de', lesson:1 },
+  { en:'how (what)', nl:'hoe', type:'', lesson:1 },
+  { en:'are called', nl:'heten', type:'werkwoord', lesson:1 },
+  { en:'hi', nl:'hallo', type:'', lesson:1 },
+  { en:'I', nl:'ik', type:'', lesson:1 },
+  { en:'am', nl:'ben', type:'werkwoord (zijn)', lesson:1 },
+  { en:'my', nl:'mijn', type:'', lesson:1 },
+  { en:'name', nl:'naam', type:'de', lesson:1 },
+  { en:'is', nl:'is', type:'werkwoord (zijn)', lesson:1 },
+  { en:'the teacher', nl:'docent', type:'de', lesson:1 },
+  { en:'who', nl:'wie', type:'', lesson:1 },
+  { en:'you', nl:'jij', alt:['je'], type:'', lesson:1 },
+  { en:'what', nl:'wat', type:'', lesson:1 },
+  { en:'madam', nl:'mevrouw', type:'de', lesson:1 },
+  { en:'from', nl:'uit', type:'', lesson:1 },
+  { en:'which', nl:'welk', alt:['welke'], type:'', lesson:1 },
+  { en:'country', nl:'land', type:'het', lesson:1 },
+  { en:'come', nl:'kom', alt:['komen','komt'], type:'werkwoord', lesson:1 },
+  { en:'say', nl:'zegt', alt:['zeggen','zeg'], type:'werkwoord', lesson:1 },
+  { en:'you (formal)', nl:'u', type:'', lesson:1 },
+  { en:'where', nl:'waar', type:'', lesson:1 },
+  { en:'from (where)', nl:'vandaan', type:'', lesson:1 },
+  { en:'and', nl:'en', type:'', lesson:1 },
+  { en:'sir', nl:'meneer', type:'de', lesson:1 },
+  { en:'your (formal)', nl:'uw', type:'', lesson:1 },
+  { en:'city', nl:'stad', type:'de', lesson:1 },
+  { en:'live', nl:'woon', alt:['wonen','woont'], type:'werkwoord', lesson:1 },
+  { en:'now', nl:'nu', type:'', lesson:1 },
+  { en:'street', nl:'straat', type:'de', lesson:1 },
+  { en:'centre', nl:'centrum', type:'het', lesson:1 },
+  { en:'at / on', nl:'op', type:'', lesson:1 },
+  { en:'number', nl:'nummer', type:'het', lesson:1 },
+  { en:'telephone number', nl:'telefoonnummer', type:'het', lesson:1 },
+  { en:'day / hello', nl:'dag', type:'de', lesson:1 },
+  { en:'also', nl:'ook', type:'', lesson:1 },
+  { en:'no', nl:'nee', type:'', lesson:1 },
+  { en:'close to', nl:'dichtbij', type:'', lesson:1 },
+  { en:'her', nl:'haar', type:'', lesson:1 },
+  { en:'surname (family name)', nl:'achternaam', type:'de', lesson:1 },
+  { en:'not', nl:'niet', type:'', lesson:1 },
+  { en:'he', nl:'hij', type:'', lesson:1 },
+  { en:'she', nl:'zij', alt:['ze'], type:'', lesson:1 },
+  { en:'the Netherlands', nl:'Nederland', type:'', lesson:1 },
+
+  // ---- LES 2 ----
+  { en:'first name', nl:'voornaam', type:'de', lesson:2 },
+  { en:'address', nl:'adres', type:'het', lesson:2 },
+  { en:'postcode', nl:'postcode', type:'de', lesson:2 },
+  { en:'city / place', nl:'plaats', type:'de', lesson:2 },
+  { en:'telephone', nl:'telefoon', type:'de', lesson:2 },
+  { en:'mobile', nl:'mobiel', type:'de', lesson:2 },
+  { en:'work', nl:'werk', type:'het', lesson:2 },
+  { en:'England', nl:'Engeland', type:'', lesson:2 },
+  { en:'have', nl:'heb', alt:['hebben','hebt','heeft'], type:'werkwoord', lesson:2 },
+  { en:'English', nl:'Engelse', alt:['Engels'], type:'', lesson:2 },
+  { en:'Dutch', nl:'Nederlandse', alt:['Nederlands'], type:'', lesson:2 },
+  { en:'nationality', nl:'nationaliteit', type:'de', lesson:2 },
+  { en:'long', nl:'lang', type:'', lesson:2 },
+  { en:'here', nl:'hier', type:'', lesson:2 },
+  { en:'year', nl:'jaar', type:'het', lesson:2 },
+  { en:'age', nl:'leeftijd', type:'de', lesson:2 },
+  { en:'when', nl:'wanneer', type:'', lesson:2 },
+  { en:'born', nl:'geboren', type:'', lesson:2 },
+  { en:'March', nl:'maart', type:'', lesson:2 },
+  { en:'alone', nl:'alleen', type:'', lesson:2 },
+  { en:'with (at)', nl:'bij', type:'', lesson:2 },
+  { en:'friends', nl:'vrienden', alt:['vriend'], type:'de', lesson:2 },
+  { en:'or', nl:'of', type:'', lesson:2 },
+  { en:'family', nl:'familie', type:'de', lesson:2 },
+  { en:'with', nl:'met', type:'', lesson:2 },
+  { en:'Dutchman', nl:'Nederlander', type:'de', lesson:2 },
+  { en:'his', nl:'zijn', type:'', lesson:2 },
+  { en:'we', nl:'we', alt:['wij'], type:'', lesson:2 },
+  { en:'you (plural)', nl:'jullie', type:'', lesson:2 },
+  { en:'house', nl:'huis', type:'het', lesson:2 },
+  { en:'outside', nl:'buiten', type:'', lesson:2 },
+  { en:'children', nl:'kinderen', alt:['kind'], type:'het', lesson:2 },
+  { en:'yes', nl:'ja', type:'', lesson:2 },
+  { en:'two', nl:'twee', type:'', lesson:2 },
+  { en:'boy', nl:'jongen', type:'de', lesson:2 },
+  { en:'of', nl:'van', type:'', lesson:2 },
+  { en:'three', nl:'drie', type:'', lesson:2 },
+  { en:'girl', nl:'meisje', type:'het', lesson:2 },
+  { en:'five', nl:'vijf', type:'', lesson:2 },
+  { en:'months', nl:'maanden', alt:['maand'], type:'de', lesson:2 },
+  { en:'they', nl:'ze', type:'', lesson:2 },
+  { en:'husband / man', nl:'man', type:'de', lesson:2 },
+  { en:'son', nl:'zoon', type:'de', lesson:2 },
+  { en:'daughter', nl:'dochter', type:'de', lesson:2 },
+  { en:'their', nl:'hun', type:'', lesson:2 },
+  { en:'mother', nl:'moeder', type:'de', lesson:2 },
+  { en:'father', nl:'vader', type:'de', lesson:2 },
+  { en:'has', nl:'heeft', type:'werkwoord (hebben)', lesson:2 },
+  { en:'no / none', nl:'geen', type:'', lesson:2 },
+  { en:'married', nl:'getrouwd', type:'', lesson:2 },
+
+  // ---- LES 3 ----
+  { en:'today', nl:'vandaag', type:'', lesson:3 },
+  { en:'Tuesday', nl:'dinsdag', type:'de', lesson:3 },
+  { en:'yesterday', nl:'gisteren', type:'', lesson:3 },
+  { en:'was', nl:'was', type:'werkwoord (zijn)', lesson:3 },
+  { en:'Monday', nl:'maandag', type:'de', lesson:3 },
+  { en:'tomorrow', nl:'morgen', type:'', lesson:3 },
+  { en:'Wednesday', nl:'woensdag', type:'de', lesson:3 },
+  { en:'after', nl:'na', type:'', lesson:3 },
+  { en:'follow', nl:'volgen', alt:['volgt'], type:'werkwoord', lesson:3 },
+  { en:'Thursday', nl:'donderdag', type:'de', lesson:3 },
+  { en:'Friday', nl:'vrijdag', type:'de', lesson:3 },
+  { en:'last', nl:'laatste', type:'', lesson:3 },
+  { en:'days', nl:'dagen', type:'de', lesson:3 },
+  { en:'week', nl:'week', type:'de', lesson:3 },
+  { en:'are', nl:'zijn', type:'werkwoord (zijn)', lesson:3 },
+  { en:'Saturday', nl:'zaterdag', type:'de', lesson:3 },
+  { en:'Sunday', nl:'zondag', type:'de', lesson:3 },
+  { en:'then', nl:'dan', type:'', lesson:3 },
+  { en:'weekend', nl:'weekend', type:'het', lesson:3 },
+  { en:'work', nl:'werken', alt:['werk','werkt'], type:'werkwoord', lesson:3 },
+  { en:'most', nl:'meeste', type:'', lesson:3 },
+  { en:'people', nl:'mensen', type:'de', lesson:3 },
+  { en:'through / until', nl:'tot en met', alt:['tot'], type:'', lesson:3 },
+  { en:'free', nl:'vrij', type:'', lesson:3 },
+  { en:'usually', nl:'meestal', type:'', lesson:3 },
+  { en:'go', nl:'gaan', alt:['ga','gaat'], type:'werkwoord', lesson:3 },
+  { en:'to', nl:'naar', type:'', lesson:3 },
+  { en:'time', nl:'tijd', type:'de', lesson:3 },
+  { en:'(in order) to', nl:'om', type:'', lesson:3 },
+  { en:'groceries', nl:'boodschappen', type:'de', lesson:3 },
+  { en:'do', nl:'doen', alt:['doe','doet'], type:'werkwoord', lesson:3 },
+  { en:'other', nl:'andere', alt:['ander'], type:'', lesson:3 },
+  { en:'fun / nice', nl:'leuke', alt:['leuk'], type:'', lesson:3 },
+  { en:'things', nl:'dingen', alt:['ding'], type:'het', lesson:3 },
+  { en:'for example', nl:'bijvoorbeeld', type:'', lesson:3 },
+  { en:'Dutch (language)', nl:'Nederlands', type:'', lesson:3 },
+  { en:'learn', nl:'leren', alt:['leer','leert'], type:'werkwoord', lesson:3 },
+  { en:'shops', nl:'winkels', alt:['winkel'], type:'de', lesson:3 },
+  { en:'open', nl:'open', type:'', lesson:3 },
+  { en:'many', nl:'veel', type:'', lesson:3 },
+  { en:'Monday morning', nl:'maandagmorgen', type:'de', lesson:3 },
+  { en:'closed', nl:'dicht', type:'', lesson:3 },
+  { en:'who / that', nl:'die', type:'', lesson:3 },
+  { en:'shop', nl:'winkel', type:'de', lesson:3 },
+  { en:'therefore', nl:'dus', type:'', lesson:3 },
+  { en:'schools', nl:'scholen', alt:['school'], type:'de', lesson:3 },
+  { en:'all', nl:'alle', type:'', lesson:3 },
+  { en:'twelve', nl:'twaalf', type:'', lesson:3 },
+  { en:'Wednesday afternoon', nl:'woensdagmiddag', type:'de', lesson:3 },
+  { en:'weeks', nl:'weken', type:'de', lesson:3 },
+  { en:'summer', nl:'zomer', type:'de', lesson:3 },
+  { en:'that', nl:'dat', type:'', lesson:3 },
+
+  // ---- LES 4 ----
+  { en:'languages', nl:'talen', alt:['taal'], type:'de', lesson:4 },
+  { en:'speak', nl:'spreek', alt:['spreken','spreekt'], type:'werkwoord', lesson:4 },
+  { en:'English', nl:'Engels', type:'', lesson:4 },
+  { en:'French', nl:'Frans', type:'', lesson:4 },
+  { en:'bit', nl:'beetje', type:'het', lesson:4 },
+  { en:'but', nl:'maar', type:'', lesson:4 },
+  { en:'why', nl:'waarom', type:'', lesson:4 },
+  { en:'learn (you)', nl:'leer', type:'werkwoord', lesson:4 },
+  { en:'do (you)', nl:'doe', type:'werkwoord', lesson:4 },
+  { en:'this', nl:'deze', type:'', lesson:4 },
+  { en:'course', nl:'cursus', type:'de', lesson:4 },
+  { en:'important', nl:'belangrijk', type:'', lesson:4 },
+  { en:'want', nl:'wil', alt:['willen','wilt'], type:'werkwoord', lesson:4 },
+  { en:'study', nl:'studeren', type:'werkwoord', lesson:4 },
+  { en:'difficult', nl:'moeilijke', alt:['moeilijk'], type:'', lesson:4 },
+  { en:'language', nl:'taal', type:'de', lesson:4 },
+  { en:'easy', nl:'makkelijke', alt:['makkelijk'], type:'', lesson:4 },
+  { en:'slowly', nl:'langzaam', type:'', lesson:4 },
+  { en:'clearly', nl:'duidelijk', type:'', lesson:4 },
+  { en:'already', nl:'al', type:'', lesson:4 },
+  { en:'good / well', nl:'goed', type:'', lesson:4 },
+  { en:'listen', nl:'luister', alt:['luisteren','luistert'], type:'werkwoord', lesson:4 },
+  { en:'texts', nl:'teksten', alt:['tekst'], type:'de', lesson:4 },
+  { en:'green', nl:'groene', alt:['groen'], type:'', lesson:4 },
+  { en:'book', nl:'boek', type:'het', lesson:4 },
+  { en:'how many', nl:'hoeveel', type:'', lesson:4 },
+  { en:'times', nl:'keer', type:'de', lesson:4 },
+  { en:'per', nl:'per', type:'', lesson:4 },
+  { en:'four', nl:'vier', type:'', lesson:4 },
+  { en:'every', nl:'elke', alt:['elk'], type:'', lesson:4 },
+  { en:'except', nl:'behalve', type:'', lesson:4 },
+  { en:'schedule', nl:'rooster', type:'het', lesson:4 },
+  { en:'am (sit)', nl:'zit', alt:['zitten'], type:'werkwoord', lesson:4 },
+  { en:'group', nl:'groep', type:'de', lesson:4 },
+  { en:'begins', nl:'begint', alt:['beginnen'], type:'werkwoord', lesson:4 },
+  { en:'in the morning', nl:'\u2019s ochtends', type:'', lesson:4 },
+  { en:'at (o\u2019clock)', nl:'om', type:'', lesson:4 },
+  { en:'nine', nl:'negen', type:'', lesson:4 },
+  { en:'hour / o\u2019clock', nl:'uur', type:'het', lesson:4 },
+  { en:'in the afternoon', nl:'\u2019s middags', type:'', lesson:4 },
+  { en:'one', nl:'één', type:'', lesson:4 },
+  { en:'lasts', nl:'duurt', alt:['duren'], type:'werkwoord', lesson:4 },
+  { en:'ten', nl:'tien', type:'', lesson:4 },
+  { en:'classes', nl:'lessen', type:'de', lesson:4 },
+  { en:'in the evening', nl:'\u2019s avonds', type:'', lesson:4 },
+  { en:'for', nl:'voor', type:'', lesson:4 },
+  { en:'next', nl:'volgende', type:'', lesson:4 },
+  { en:'sometimes', nl:'soms', type:'', lesson:4 },
+  { en:'everybody', nl:'iedereen', type:'', lesson:4 },
+
+  // ---- LES 5 ----
+  { en:'late', nl:'laat', type:'', lesson:5 },
+  { en:'awake', nl:'wakker', type:'', lesson:5 },
+  { en:'always', nl:'altijd', type:'', lesson:5 },
+  { en:'eat', nl:'eet', alt:['eten'], type:'werkwoord', lesson:5 },
+  { en:'bread', nl:'brood', type:'het', lesson:5 },
+  { en:'drink', nl:'drink', alt:['drinken','drinkt'], type:'werkwoord', lesson:5 },
+  { en:'tea', nl:'thee', type:'de', lesson:5 },
+  { en:'so', nl:'zo', type:'', lesson:5 },
+  { en:'early', nl:'vroeg', type:'', lesson:5 },
+  { en:'must', nl:'moet', alt:['moeten'], type:'werkwoord', lesson:5 },
+  { en:'half', nl:'half', type:'', lesson:5 },
+  { en:'long', nl:'lange', alt:['lang'], type:'', lesson:5 },
+  { en:'journey', nl:'reis', type:'de', lesson:5 },
+  { en:'therefore', nl:'daarom', type:'', lesson:5 },
+  { en:'go (I)', nl:'ga', type:'werkwoord', lesson:5 },
+  { en:'bicycle', nl:'fiets', type:'de', lesson:5 },
+  { en:'travel', nl:'reis', alt:['reizen','reist'], type:'werkwoord', lesson:5 },
+  { en:'bus', nl:'bus', type:'de', lesson:5 },
+  { en:'quarter', nl:'kwart', type:'het', lesson:5 },
+  { en:'before (to)', nl:'voor', type:'', lesson:5 },
+  { en:'seven', nl:'zeven', type:'', lesson:5 },
+  { en:'train station', nl:'station', type:'het', lesson:5 },
+  { en:'arrives', nl:'komt aan', alt:['aankomen','komt'], type:'werkwoord', lesson:5 },
+  { en:'eight', nl:'acht', type:'', lesson:5 },
+  { en:'official', nl:'officiële', alt:['officieel'], type:'', lesson:5 },
+  { en:'on time', nl:'op tijd', type:'', lesson:5 },
+  { en:'too', nl:'te', type:'', lesson:5 },
+  { en:'then', nl:'toen', type:'', lesson:5 },
+  { en:'train', nl:'trein', type:'de', lesson:5 },
+  { en:'missed', nl:'gemist', alt:['missen'], type:'werkwoord', lesson:5 },
+  { en:'miss', nl:'mis', type:'werkwoord', lesson:5 },
+  { en:'because', nl:'want', type:'', lesson:5 },
+  { en:'leaves / departs', nl:'vertrekt', alt:['vertrekken'], type:'werkwoord', lesson:5 },
+  { en:'quarter of an hour', nl:'kwartier', type:'het', lesson:5 },
+  { en:'fifteen', nl:'vijftien', type:'', lesson:5 },
+  { en:'minutes', nl:'minuten', alt:['minuut'], type:'de', lesson:5 },
+  { en:'read', nl:'lees', alt:['lezen','leest'], type:'werkwoord', lesson:5 },
+  { en:'newspaper', nl:'krant', type:'de', lesson:5 },
+  { en:'differs', nl:'verschilt', alt:['verschillen'], type:'werkwoord', lesson:5 },
+  { en:'worked', nl:'werkte', type:'werkwoord', lesson:5 },
+  { en:'past / over', nl:'over', type:'', lesson:5 },
+  { en:'home', nl:'thuis', type:'', lesson:5 },
+  { en:'eat (we)', nl:'eten', type:'werkwoord', lesson:5 },
+  { en:'watch', nl:'kijk', alt:['kijken','kijkt'], type:'werkwoord', lesson:5 },
+  { en:'television', nl:'televisie', type:'de', lesson:5 },
+  { en:'after that', nl:'daarna', type:'', lesson:5 },
+  { en:'homework', nl:'huiswerk', type:'het', lesson:5 },
+  { en:'stop', nl:'stop', alt:['stopt','stoppen'], type:'werkwoord', lesson:5 },
+  { en:'almost', nl:'bijna', type:'', lesson:5 },
+  { en:'over / finished', nl:'afgelopen', type:'', lesson:5 },
+  { en:'busy', nl:'druk', type:'', lesson:5 },
+
+  // ---- LES 6 ----
+  { en:'supermarket', nl:'supermarkt', type:'de', lesson:6 },
+  { en:'buy', nl:'koop', alt:['kopen','koopt'], type:'werkwoord', lesson:6 },
+  { en:'everything', nl:'alles', type:'', lesson:6 },
+  { en:'whole', nl:'hele', alt:['heel'], type:'', lesson:6 },
+  { en:'need', nl:'nodig', type:'', lesson:6 },
+  { en:'make', nl:'maak', alt:['maken','maakt'], type:'werkwoord', lesson:6 },
+  { en:'list', nl:'lijstje', type:'het', lesson:6 },
+  { en:'(on) it', nl:'daar', type:'', lesson:6 },
+  { en:'is / stands', nl:'staat', alt:['staan'], type:'werkwoord', lesson:6 },
+  { en:'milk', nl:'melk', type:'de', lesson:6 },
+  { en:'potatoes', nl:'aardappelen', alt:['aardappel'], type:'de', lesson:6 },
+  { en:'know', nl:'weet', alt:['weten'], type:'werkwoord', lesson:6 },
+  { en:'something', nl:'iets', type:'', lesson:6 },
+  { en:'oh', nl:'o', type:'', lesson:6 },
+  { en:'see', nl:'zie', alt:['zien','ziet'], type:'werkwoord', lesson:6 },
+  { en:'someone', nl:'iemand', type:'', lesson:6 },
+  { en:'can', nl:'kan', alt:['kunnen','kunt'], type:'werkwoord', lesson:6 },
+  { en:'help', nl:'helpen', alt:['help','helpt'], type:'werkwoord', lesson:6 },
+  { en:'may', nl:'mag', alt:['mogen'], type:'werkwoord', lesson:6 },
+  { en:'ask', nl:'vragen', alt:['vraag','vraagt'], type:'werkwoord', lesson:6 },
+  { en:'nowhere', nl:'nergens', type:'', lesson:6 },
+  { en:'find', nl:'vind', alt:['vinden','vindt'], type:'werkwoord', lesson:6 },
+  { en:'left', nl:'links', type:'', lesson:6 },
+  { en:'right', nl:'rechts', type:'', lesson:6 },
+  { en:'walk', nl:'loop', alt:['lopen','loopt'], type:'werkwoord', lesson:6 },
+  { en:'just / for a moment', nl:'even', type:'', lesson:6 },
+  { en:'along', nl:'mee', type:'', lesson:6 },
+  { en:'believe', nl:'geloof', alt:['geloven','gelooft'], type:'werkwoord', lesson:6 },
+  { en:'coffee', nl:'koffie', type:'de', lesson:6 },
+  { en:'anymore / more', nl:'meer', type:'', lesson:6 },
+  { en:'get (buy)', nl:'halen', alt:['haal','haalt'], type:'werkwoord', lesson:6 },
+  { en:'pay', nl:'betalen', alt:['betaal','betaalt'], type:'werkwoord', lesson:6 },
+  { en:'bag / pack', nl:'pak', type:'het', lesson:6 },
+  { en:'free (of charge)', nl:'gratis', type:'', lesson:6 },
+  { en:'when / if', nl:'als', type:'', lesson:6 },
+  { en:'checkout counter', nl:'kassa', type:'de', lesson:6 },
+  { en:'at', nl:'aan', type:'', lesson:6 },
+  { en:'good afternoon', nl:'goedemiddag', type:'', lesson:6 },
+  { en:'goodbye', nl:'tot ziens', type:'', lesson:6 },
+  { en:'nice', nl:'fijn', type:'', lesson:6 },
+  { en:'conversation', nl:'gesprek', type:'het', lesson:6 },
+  { en:'market', nl:'markt', type:'de', lesson:6 },
+  { en:'vegetables', nl:'groente', type:'de', lesson:6 },
+  { en:'fruit', nl:'fruit', type:'het', lesson:6 },
+  { en:'difference', nl:'verschil', type:'het', lesson:6 },
+  { en:'between', nl:'tussen', type:'', lesson:6 },
+  { en:'products', nl:'producten', alt:['product'], type:'het', lesson:6 },
+  { en:'cheap', nl:'goedkoop', type:'', lesson:6 },
+  { en:'cheaper', nl:'goedkoper', type:'', lesson:6 },
+  { en:'than', nl:'dan', type:'', lesson:6 },
+
+  // ---- LES 7 ----
+  { en:'step-by-step', nl:'stap voor stap', type:'', lesson:7 },
+  { en:'works', nl:'werkt', type:'werkwoord', lesson:7 },
+  { en:'Delft (adj.)', nl:'Delftse', type:'', lesson:7 },
+  { en:'method', nl:'methode', type:'de', lesson:7 },
+  { en:'by heart', nl:'uit je hoofd', type:'', lesson:7 },
+  { en:'text', nl:'tekst', type:'de', lesson:7 },
+  { en:'head', nl:'hoofd', type:'het', lesson:7 },
+  { en:'understand', nl:'verstaan', type:'werkwoord', lesson:7 },
+  { en:'understand', nl:'begrijpen', alt:['begrijp','begrijpt'], type:'werkwoord', lesson:7 },
+  { en:'without', nl:'zonder', type:'', lesson:7 },
+  { en:'help', nl:'hulp', type:'de', lesson:7 },
+  { en:'costs', nl:'kost', alt:['kosten'], type:'werkwoord', lesson:7 },
+  { en:'steps', nl:'stappen', alt:['stap'], type:'de', lesson:7 },
+  { en:'online', nl:'online', type:'', lesson:7 },
+  { en:'menu', nl:'menu', type:'het', lesson:7 },
+  { en:'begin', nl:'begint', alt:['beginnen'], type:'werkwoord', lesson:7 },
+  { en:'look', nl:'kijkt', alt:['kijken'], type:'werkwoord', lesson:7 },
+  { en:'listen', nl:'luistert', alt:['luisteren'], type:'werkwoord', lesson:7 },
+  { en:'sentence', nl:'zin', type:'de', lesson:7 },
+  { en:'end', nl:'eind', type:'het', lesson:7 },
+  { en:'pause', nl:'pauze', type:'de', lesson:7 },
+  { en:'words', nl:'woorden', alt:['woord'], type:'het', lesson:7 },
+  { en:'look up', nl:'zoek op', alt:['opzoeken','zoek'], type:'werkwoord', lesson:7 },
+  { en:'mean', nl:'betekenen', type:'werkwoord', lesson:7 },
+  { en:'fast', nl:'snel', type:'', lesson:7 },
+  { en:'hear / understand', nl:'versta', type:'werkwoord', lesson:7 },
+  { en:'couple', nl:'paar', type:'het', lesson:7 },
+  { en:'pronunciation', nl:'uitspraak', type:'de', lesson:7 },
+  { en:'that way', nl:'zo', type:'', lesson:7 },
+  { en:'listen', nl:'luisteren', type:'werkwoord', lesson:7 },
+  { en:'read', nl:'lezen', type:'werkwoord', lesson:7 },
+  { en:'repeat out loud', nl:'nazeggen', type:'werkwoord', lesson:7 },
+  { en:'can', nl:'kunt', alt:['kunnen'], type:'werkwoord', lesson:7 },
+  { en:'look up', nl:'opzoeken', type:'werkwoord', lesson:7 },
+  { en:'first', nl:'eerst', type:'', lesson:7 },
+  { en:'practice', nl:'oefen', alt:['oefenen','oefent'], type:'werkwoord', lesson:7 },
+  { en:'get', nl:'krijg', alt:['krijgen','krijgt'], type:'werkwoord', lesson:7 },
+  { en:'answer', nl:'antwoord', type:'het', lesson:7 },
+  { en:'question', nl:'vraag', type:'de', lesson:7 },
+  { en:'know (be familiar)', nl:'ken', alt:['kennen','kent'], type:'werkwoord', lesson:7 },
+  { en:'test', nl:'toets', type:'de', lesson:7 },
+  { en:'listening test', nl:'luistertoets', type:'de', lesson:7 },
+  { en:'result', nl:'resultaat', type:'het', lesson:7 },
+  { en:'gaps', nl:'gaten', alt:['gat'], type:'het', lesson:7 },
+  { en:'check', nl:'controle', type:'de', lesson:7 },
+  { en:'aloud', nl:'hardop', type:'', lesson:7 },
+  { en:'write', nl:'schrijf', alt:['schrijven','schrijft'], type:'werkwoord', lesson:7 },
+  { en:'later', nl:'later', type:'', lesson:7 },
+  { en:'repeat', nl:'herhalen', alt:['herhaal','herhaalt'], type:'werkwoord', lesson:7 },
+  { en:'exercise', nl:'oefening', type:'de', lesson:7 },
+  { en:'only', nl:'alleen', type:'', lesson:7 },
+  { en:'also / still', nl:'nog', type:'', lesson:7 },
+  { en:'talk', nl:'praten', alt:['praat','praatte'], type:'werkwoord', lesson:7 },
+
+  // ---- LES 8 ----
+  { en:'enjoy your meal', nl:'eet smakelijk', type:'', lesson:8 },
+  { en:'meal', nl:'maaltijd', type:'de', lesson:8 },
+  { en:'different', nl:'anders', type:'', lesson:8 },
+  { en:'definitely', nl:'zeker', type:'', lesson:8 },
+  { en:'in the past', nl:'vroeger', type:'', lesson:8 },
+  { en:'because', nl:'omdat', type:'', lesson:8 },
+  { en:'more or less', nl:'ongeveer', type:'', lesson:8 },
+  { en:'the same', nl:'hetzelfde', type:'', lesson:8 },
+  { en:'ate', nl:'at', alt:['aten'], type:'werkwoord', lesson:8 },
+  { en:'world', nl:'wereld', type:'de', lesson:8 },
+  { en:'number / amount', nl:'aantal', type:'het', lesson:8 },
+  { en:'meals', nl:'maaltijden', type:'de', lesson:8 },
+  { en:'first', nl:'eerste', type:'', lesson:8 },
+  { en:'breakfast', nl:'ontbijt', type:'het', lesson:8 },
+  { en:'Dutch people', nl:'Nederlanders', type:'de', lesson:8 },
+  { en:'cheese', nl:'kaas', type:'de', lesson:8 },
+  { en:'drink', nl:'drinken', type:'werkwoord', lesson:8 },
+  { en:'friend', nl:'vriend', type:'de', lesson:8 },
+  { en:'has / takes', nl:'neemt', alt:['nemen'], type:'werkwoord', lesson:8 },
+  { en:'cup', nl:'kop', type:'de', lesson:8 },
+  { en:'black', nl:'zwarte', alt:['zwart'], type:'', lesson:8 },
+  { en:'healthy', nl:'gezond', type:'', lesson:8 },
+  { en:'gets', nl:'krijgt', alt:['krijgen'], type:'werkwoord', lesson:8 },
+  { en:'enough', nl:'genoeg', type:'', lesson:8 },
+  { en:'energy', nl:'energie', type:'de', lesson:8 },
+  { en:'think', nl:'denk', alt:['denken','denkt'], type:'werkwoord', lesson:8 },
+  { en:'second', nl:'tweede', type:'', lesson:8 },
+  { en:'meat', nl:'vlees', type:'het', lesson:8 },
+  { en:'often', nl:'vaak', type:'', lesson:8 },
+  { en:'with it', nl:'daarbij', type:'', lesson:8 },
+  { en:'warm', nl:'warms', alt:['warm','warme'], type:'', lesson:8 },
+  { en:'soup', nl:'soep', type:'de', lesson:8 },
+  { en:'there', nl:'er', type:'', lesson:8 },
+  { en:'food (meals)', nl:'eten', type:'het', lesson:8 },
+  { en:'little', nl:'weinig', type:'', lesson:8 },
+  { en:'third', nl:'derde', type:'', lesson:8 },
+  { en:'most important', nl:'belangrijkste', type:'', lesson:8 },
+  { en:'us', nl:'ons', type:'', lesson:8 },
+  { en:'evening meal', nl:'avondeten', type:'het', lesson:8 },
+  { en:'mostly', nl:'vooral', type:'', lesson:8 },
+  { en:'fish', nl:'vis', type:'de', lesson:8 },
+  { en:'chicken', nl:'kip', type:'de', lesson:8 },
+  { en:'pasta', nl:'pasta', type:'de', lesson:8 },
+  { en:'rice', nl:'rijst', type:'de', lesson:8 },
+  { en:'with it', nl:'daar bij', alt:['daarbij'], type:'', lesson:8 },
+  { en:'water', nl:'water', type:'het', lesson:8 },
+  { en:'only', nl:'maar', type:'', lesson:8 },
+  { en:'surprises', nl:'verbaast', alt:['verbazen'], type:'werkwoord', lesson:8 },
+  { en:'me', nl:'me', type:'', lesson:8 },
+  { en:'perhaps', nl:'misschien', type:'', lesson:8 },
+  { en:'typically', nl:'typisch', type:'', lesson:8 },
+  { en:'tell', nl:'vertel', alt:['vertellen','vertelt'], type:'werkwoord', lesson:8 },
+  { en:'just', nl:'eens', type:'', lesson:8 },
+  { en:'find / think', nl:'vind', alt:['vinden','vindt'], type:'werkwoord', lesson:8 },
+  { en:'tasty', nl:'lekker', type:'', lesson:8 },
+
+  // ---- LES 9 ----
+  { en:'come (past)', nl:'gekomen', alt:['komen'], type:'werkwoord', lesson:9 },
+  { en:'got off', nl:'uitgestapt', alt:['uitstappen'], type:'werkwoord', lesson:9 },
+  { en:'walking', nl:'lopend', type:'', lesson:9 },
+  { en:'school', nl:'school', type:'de', lesson:9 },
+  { en:'gone', nl:'gegaan', alt:['gaan'], type:'werkwoord', lesson:9 },
+  { en:'lasted', nl:'duurde', alt:['duren'], type:'werkwoord', lesson:9 },
+  { en:'did it take', nl:'erover gedaan', type:'', lesson:9 },
+  { en:'took', nl:'gedaan', alt:['doen'], type:'werkwoord', lesson:9 },
+  { en:'faster', nl:'sneller', type:'', lesson:9 },
+  { en:'besides that', nl:'bovendien', type:'', lesson:9 },
+  { en:'sit', nl:'zitten', type:'werkwoord', lesson:9 },
+  { en:'delay', nl:'vertraging', type:'de', lesson:9 },
+  { en:'annoying', nl:'vervelend', type:'', lesson:9 },
+  { en:'rains', nl:'regent', alt:['regenen'], type:'werkwoord', lesson:9 },
+  { en:'rain', nl:'regen', type:'de', lesson:9 },
+  { en:'ride your bike', nl:'fietst', alt:['fietsen'], type:'werkwoord', lesson:9 },
+  { en:'get / become', nl:'word', alt:['worden','wordt'], type:'werkwoord', lesson:9 },
+  { en:'wet', nl:'nat', type:'', lesson:9 },
+  { en:'disadvantage', nl:'nadeel', type:'het', lesson:9 },
+  { en:'take', nl:'neem', alt:['nemen','neemt'], type:'werkwoord', lesson:9 },
+  { en:'rather', nl:'liever', type:'', lesson:9 },
+  { en:'car', nl:'auto', type:'de', lesson:9 },
+  { en:'little / small', nl:'kleine', alt:['klein'], type:'', lesson:9 },
+  { en:'white', nl:'witte', alt:['wit'], type:'', lesson:9 },
+  { en:'my (place)', nl:'mij', type:'', lesson:9 },
+  { en:'neighbourhood', nl:'buurt', type:'de', lesson:9 },
+  { en:'everywhere', nl:'overal', type:'', lesson:9 },
+  { en:'go (to)', nl:'naartoe', type:'', lesson:9 },
+  { en:'need to', nl:'hoef te', alt:['hoeven'], type:'werkwoord', lesson:9 },
+  { en:'never', nl:'nooit', type:'', lesson:9 },
+  { en:'wait', nl:'wachten', alt:['wacht'], type:'werkwoord', lesson:9 },
+  { en:'traffic jam', nl:'file', type:'de', lesson:9 },
+  { en:'true', nl:'waar', type:'', lesson:9 },
+  { en:'space', nl:'ruimte', type:'de', lesson:9 },
+  { en:'in there', nl:'er in', alt:['erin'], type:'', lesson:9 },
+  { en:'are (be)', nl:'bent', alt:['zijn'], type:'werkwoord', lesson:9 },
+  { en:'radio', nl:'radio', type:'de', lesson:9 },
+  { en:'certainly', nl:'wel', type:'', lesson:9 },
+  { en:'advantage', nl:'voordeel', type:'het', lesson:9 },
+  { en:'going on', nl:'bezig', type:'', lesson:9 },
+  { en:'inside / within', nl:'binnen', type:'', lesson:9 },
+  { en:'good morning', nl:'goedemorgen', type:'', lesson:9 },
+  { en:'far', nl:'ver', type:'', lesson:9 },
+  { en:'away', nl:'weg', type:'', lesson:9 },
+  { en:'this morning', nl:'vanochtend', type:'', lesson:9 },
+  { en:'broken', nl:'kapot', type:'', lesson:9 },
+  { en:'had to', nl:'moest', alt:['moeten'], type:'werkwoord', lesson:9 },
+  { en:'walk', nl:'lopen', alt:['loop','loopt'], type:'werkwoord', lesson:9 },
+  { en:'longer', nl:'langer', type:'', lesson:9 },
+  { en:'bridge', nl:'brug', type:'de', lesson:9 },
+  { en:'some', nl:'sommige', type:'', lesson:9 },
+  { en:'luck', nl:'geluk', type:'het', lesson:9 },
+];
+
+/* ===================================================================
+   TEXTS — Les 1-9 with {blankable} words
+   =================================================================== */
+const texts = [
+  {
+    id: 'les1', topic: 'Les 1 — Hoe heet je?',
+    lines: [
+      { sp:'A', text:'Hallo, {ik} {ben} Inge. Mijn naam {is} Inge van Dijk. {Ik} ben de docent. Wie {ben} jij? Hoe {heet} je? Wat is {je} naam?' },
+      { sp:'B', text:'Ik {heet} Paula. Mijn naam is Paula.' },
+      { sp:'A', text:'Hallo Paula.' },
+      { sp:'B', text:'Dag mevrouw.' },
+      { sp:'A', text:'Uit {welk} land {kom} je? Wat {zegt} u? Uit welk land kom je? Waar {kom} je vandaan?' },
+      { sp:'B', text:'Ik {kom} uit Frankrijk.' },
+      { sp:'A', text:'En u meneer? Hoe {heet} u? Wat is {uw} naam?' },
+      { sp:'C', text:'Mijn {naam} is Alex Wang.' },
+      { sp:'A', text:'Waar {komt} u vandaan? Uit welk land komt u?' },
+      { sp:'C', text:'Ik {kom} uit China.' },
+      { sp:'A', text:'Waar {woont} u? In welke stad?' },
+      { sp:'C', text:'Ik {woon} nu in Den Haag.' },
+      { sp:'A', text:'In welke {straat}?' },
+      { sp:'C', text:'In de Marktstraat, in het {centrum}. Op nummer 35.' },
+      { sp:'A', text:'Wat is uw {telefoonnummer}?' },
+      { sp:'C', text:'Mijn telefoonnummer is 06 (nul zes) 12345678.' },
+      { sp:'A', text:'Paula, woon jij {ook} in Den Haag?' },
+      { sp:'B', text:'Nee, ik {woon} in Rotterdam, dichtbij het centrum.' },
+      { sp:'N', text:'De docent {heet} Inge. Van Dijk is {haar} achternaam. Zij {komt} uit Nederland. Meneer Wang komt {niet} uit Nederland. {Hij} komt uit China. Hij {woont} nu in Den Haag. Paula komt uit Frankrijk. Zij woont {nu} in Rotterdam.' },
+    ],
+  },
+  {
+    id: 'les2', topic: 'Les 2 — Uit welk land kom je?',
+    lines: [
+      { sp:'A', text:'Hallo Amber. Uit welk {land} kom je?' },
+      { sp:'B', text:'Ik {kom} uit Engeland. Ik {heb} de Engelse en de Nederlandse nationaliteit.' },
+      { sp:'A', text:'Hoe {lang} woon je in Nederland?' },
+      { sp:'B', text:'Ik {woon} hier nu zes jaar.' },
+      { sp:'A', text:'Wat is je {leeftijd}? Wanneer {ben} je geboren?' },
+      { sp:'B', text:'Ik {ben} geboren op drieëntwintig (23) maart 1987.' },
+      { sp:'A', text:'Woon je {alleen}, bij vrienden of bij familie?' },
+      { sp:'B', text:'Ik {ben} getrouwd met een Nederlander. Zijn naam is Daan Bakker. We {wonen} in Delft.' },
+      { sp:'A', text:'Wonen jullie in {het} centrum?' },
+      { sp:'B', text:'Nee, we wonen in een {huis} buiten het centrum.' },
+      { sp:'A', text:'Hebben jullie {kinderen}?' },
+      { sp:'B', text:'Ja, we {hebben} twee kinderen. We hebben een {jongen} van drie jaar en een {meisje} van vijf maanden. Ze {heten} Sam en Iris Bakker.' },
+      { sp:'N', text:'Amber komt uit Engeland. Ze {is} getrouwd. Haar {man} heet Daan Bakker. Ze hebben twee kinderen: een {zoon} en een {dochter}. Amber is {hun} moeder en Daan hun {vader}. Paula is {niet} getrouwd. Ze {heeft} geen kinderen.' },
+    ],
+  },
+  {
+    id: 'les3', topic: 'Les 3 — Welke dag is het vandaag?',
+    lines: [
+      { sp:'A', text:'Welke {dag} is het vandaag?' },
+      { sp:'B', text:'Het is {vandaag} dinsdag. Gisteren {was} het maandag. En morgen {is} het woensdag. Na woensdag volgen donderdag en {vrijdag}. De laatste twee dagen van de {week} zijn zaterdag en zondag. Dan {is} het weekend.' },
+      { sp:'A', text:'Wanneer {werken} de meeste mensen?' },
+      { sp:'B', text:'Van maandag {tot} en met vrijdag. De {meeste} mensen zijn in het weekend {vrij}. We {werken} dan meestal niet. We {gaan} dan naar familie. Of we gaan naar {buiten} met de kinderen, of met {vrienden}. We hebben ook {tijd} om boodschappen te {doen}. Of andere {leuke} dingen, bijvoorbeeld Nederlands {leren}.' },
+      { sp:'A', text:'Op welke {dagen} zijn de winkels open?' },
+      { sp:'B', text:'De {meeste} winkels zijn op maandag tot {en} met zaterdag {open} en veel winkels {ook} op zondag. Op maandagmorgen zijn veel winkels {dicht}. Mensen {die} in een winkel werken zijn dus meestal {niet} in het weekend vrij. Ze hebben op een {andere} dag vrij, bijvoorbeeld op {maandag}.' },
+      { sp:'A', text:'Zijn scholen in het weekend {dicht}?' },
+      { sp:'B', text:'Ja, {alle} scholen zijn dicht in het weekend. In het weekend hebben {kinderen} geen les. Kinderen tot {twaalf} jaar hebben meestal ook vrij op woensdagmiddag. En ze {hebben} zes weken vrij in de {zomer}! Hoe is dat in {jullie} land?' },
+    ],
+  },
+  {
+    id: 'les4', topic: 'Les 4 — De Nederlandse les',
+    lines: [
+      { sp:'A', text:'Welke {talen} spreek je, Paula?' },
+      { sp:'B', text:'Engels, Frans en een {beetje} Nederlands. Ik {spreek} Nederlands in de les en in de {winkel}. Maar op mijn {werk} spreken we Engels.' },
+      { sp:'A', text:'Maar {waarom} leer je dan Nederlands? Waarom {doe} je deze cursus?' },
+      { sp:'B', text:'Nederlands is {belangrijk}. Ik {wil} hier studeren en {werken}.' },
+      { sp:'A', text:'Is Nederlands een {moeilijke} taal?' },
+      { sp:'B', text:'Nee, Nederlands is {niet} moeilijk. Het is een {makkelijke} taal. En de docent {spreekt} langzaam en {duidelijk}. Alle talen zijn {makkelijk}. Mijn dochter is zes jaar en {spreekt} al goed Nederlands.' },
+      { sp:'A', text:'En hoe {leer} jij Nederlands?' },
+      { sp:'B', text:'Ik {luister} goed naar de {teksten} van het Groene Boek.' },
+      { sp:'A', text:'Wanneer {heb} je les? Hoeveel {keer} per week?' },
+      { sp:'B', text:'Ik heb {vier} keer per week les: elke dag {behalve} vrijdag.' },
+      { sp:'A', text:'Dat is {veel}! Wat is je rooster?' },
+      { sp:'B', text:'Ik {zit} in groep A. Groep A {begint} \u2019s ochtends om {negen} uur, en \u2019s middags om {één} uur. Elke les {duurt} één uur. \u2019s Ochtends hebben we les van negen tot {tien} uur, en \u2019s middags van één tot twee uur. Wij {hebben} les in B25.' },
+      { sp:'A', text:'En wat {doen} jullie na de lessen en \u2019s avonds?' },
+      { sp:'B', text:'Leren, {leren}, leren! We {leren} dan de teksten voor de {volgende} dag. We hebben twee teksten {per} dag, soms drie.' },
+      { sp:'A', text:'En in het {weekend}?' },
+      { sp:'B', text:'In het weekend hebben we {geen} les. We {leren} dan voor maandag. Iedereen heeft dan {vrij}, behalve wij!' },
+    ],
+  },
+  {
+    id: 'les5', topic: 'Les 5 — Mijn dag',
+    lines: [
+      { sp:'A', text:'Nick, hoe {laat} ben je meestal wakker?' },
+      { sp:'B', text:'Ik ben altijd om zes uur {wakker}. Dan {eet} ik brood en {drink} ik thee.' },
+      { sp:'A', text:'Waarom ben je zo {vroeg} wakker? Moet je zo vroeg van {huis}?' },
+      { sp:'B', text:'Ik {moet} om half negen op mijn {werk} zijn. Het is een {lange} reis. Daarom {ga} ik niet met de {fiets}.' },
+      { sp:'A', text:'Hoe {reis} je?' },
+      { sp:'B', text:'Ik {ga} met de bus van kwart voor {zeven} (6.45) naar het {station}. De bus {komt} om half acht (7.30) aan {bij} het station. Dat is de officiële {tijd}. Maar de bus is niet altijd {op} tijd. Gisteren was {hij} te laat. {Toen} heb ik de trein gemist. Maar meestal {mis} ik hem niet, want hij {vertrekt} om kwart voor acht. Ik heb dus een {kwartier} op het station: vijftien {minuten}. Soms vertrekt de trein ook te {laat}. Maar meestal {komt} hij op tijd.' },
+      { sp:'A', text:'Wat {doe} je in die tijd op het station?' },
+      { sp:'B', text:'Ik {lees} bijvoorbeeld de krant of {leer} voor mijn lessen Nederlands.' },
+      { sp:'A', text:'Hoe laat {kom} je op je werk aan?' },
+      { sp:'B', text:'Ik {ben} om vijf voor half negen (8.25) op mijn werk. Ik {eet} meestal om één uur, en ik {drink} thee om vier uur.' },
+      { sp:'A', text:'Tot hoe {laat} werk je? Hoe laat {ga} je weer naar huis?' },
+      { sp:'B', text:'Dat {verschilt} van dag tot dag. Meestal {werk} ik tot half zes (17.30). Maar gisteren {werkte} ik bijvoorbeeld tot kwart over vier (16.15). Meestal {kom} ik om half acht \u2019s avonds thuis. We {eten} om acht uur. Soms {kijk} ik een half uur televisie. Daarna {doe} ik mijn huiswerk voor mijn Nederlandse les. Maar om half tien {stop} ik. De dag is dan al {bijna} afgelopen. Dus ik heb het {druk}. Jij ook?' },
+    ],
+  },
+  {
+    id: 'les6', topic: 'Les 6 — Boodschappen doen',
+    lines: [
+      { sp:'A', text:'Hallo Amber. Waar {doe} jij je boodschappen?' },
+      { sp:'B', text:'Meestal {doe} ik in het weekend boodschappen in een {supermarkt}. Ik {koop} alles voor de {hele} week. Voor een week {heb} ik veel nodig dus ik {maak} een lijstje. Daar {staat} alles op: melk, brood, {aardappelen}, fruit... Soms {weet} ik niet waar {iets} staat in de supermarkt.' },
+      { sp:'B', text:'(In de supermarkt) Waar {staat} de melk? O, daar {zie} ik iemand die {kan} helpen. Meneer, {mag} ik u wat vragen? Ik {zie} de melk nergens. Waar {vind} ik die?' },
+      { sp:'C', text:'Daar bij het brood {links} en dan {rechts}. Ik {loop} wel even met u {mee}.' },
+      { sp:'B', text:'Ik {geloof} dat ik alles heb. O nee, ik heb {geen} koffie meer. O kijk: twee {halen}, één betalen. Dat {doe} ik dan. Dan {heb} ik één pak koffie gratis. Als ik alles {heb}, ga ik naar de {kassa} om te betalen. De mevrouw aan de kassa {zegt}: "Goedemiddag", en "Tot ziens, fijn {weekend}!" Dat is het {hele} gesprek.' },
+      { sp:'B', text:'Soms {ga} ik op zaterdag naar de {markt} om groente en fruit te {kopen}.' },
+      { sp:'A', text:'Wat is het {verschil} tussen de markt en de supermarkt?' },
+      { sp:'B', text:'Op de markt zijn de {meeste} producten goedkoop. {Goedkoper} dan in de supermarkt. Dat is een {belangrijk} verschil.' },
+    ],
+  },
+  {
+    id: 'les7', topic: 'Les 7 — Stap voor stap leren',
+    lines: [
+      { sp:'A', text:'Hoe {werkt} de Delftse methode? Leer je de teksten uit je {hoofd}?' },
+      { sp:'B', text:'Nee, je {moet} de tekst verstaan {en} begrijpen zonder hulp. Dat {kost} tijd. Daarom {leer} je de tekst in stappen. Dat {kost} meestal twee of drie uur {per} tekst. Hier zijn de vijf stappen {van} de online cursus. Ga in het {menu} naar \u2019Les\u2019. Je {begint} met stap {één}. Je {kijkt} en luistert goed naar elke zin. Aan het eind van de {zin} is een pauze. De woorden {zoek} je op. Je {weet} dan wat ze {betekenen}, en je begrijpt de zin. Spreken {ze} te snel? Versta je niet alles? {Luister} een paar keer naar elke zin. Je {zegt} ook elke zin na, en je {luistert} naar je uitspraak. Zo {leer} je de uitspraak.' },
+      { sp:'A', text:'Dus ik {doe} drie dingen: luisteren, {lezen} en nazeggen?' },
+      { sp:'B', text:'Ja, en dat {doe} je zo een paar {keer}. Bij stap twee {doe} je dat ook. Maar nu heb je geen {pauze} na de zin. En bij stap drie en vier heb je ook geen {hulp} meer van de tekst. Je {kunt} de woorden niet meer {opzoeken}.' },
+      { sp:'A', text:'Ik {begrijp} het. Ik leer de tekst {eerst} met hulp, daarna zonder hulp. Zo {leer} ik de woorden, zo leer ik {luisteren}. En zo {oefen} ik de uitspraak.' },
+      { sp:'B', text:'Bij stap vijf {krijg} je je antwoord op de vraag: {ken} ik de tekst goed? In het menu \u2019Toets\u2019 vind je een {luistertoets}. Je {resultaat} moet 80% of {meer} zijn. In het boek staat ook een {tekst} met gaten voor de {controle}. Die {lees} je hardop. Schrijf {niet} in je boek. Je moet de teksten {later} herhalen.' },
+      { sp:'A', text:'Wat {doe} ik met de oefening?' },
+      { sp:'B', text:'Die {doe} je alleen als je de tekst goed {kent}. En in het boek heb je ook nog {vragen}. Die zijn om te leren {praten}.' },
+      { sp:'A', text:'En wat {doen} we in de les?' },
+      { sp:'B', text:'Praten, veel {praten}. Zo {werkt} de Delftse Methode.' },
+    ],
+  },
+  {
+    id: 'les8', topic: 'Les 8 — Eet smakelijk!',
+    lines: [
+      { sp:'A', text:'Is een {maaltijd} in China anders dan in Nederland?' },
+      { sp:'B', text:'{Zeker}. Maar wat is een Nederlandse maaltijd? {Vroeger} was het antwoord op deze vraag makkelijk {omdat} iedereen ongeveer {hetzelfde} at. Nu niet {meer}. We eten nu producten uit bijna de hele {wereld}. Maar het {aantal} maaltijden is hetzelfde. We eten drie {keer} per dag. De {eerste} maaltijd is het {ontbijt}. Veel Nederlanders eten {brood} met kaas. Ze {drinken} koffie, thee of melk. Mijn {vriend} neemt alleen een {kop} zwarte koffie. Is {dat} gezond? Krijgt hij zo {genoeg} energie? Ik {denk} het niet.' },
+      { sp:'B', text:'De {tweede} maaltijd is \u2019s middags, om ongeveer {één} uur. Ook dan eten de meeste Nederlanders weer brood met kaas of {vlees}. {Vaak} drinken ze {daarbij} melk. Soms eten ze ook iets {warms}, bijvoorbeeld {soep}. Ook zijn {er} mensen die {eten} kopen. Dat {is} makkelijk. Als je werkt, heb je vaak {weinig} tijd om te eten.' },
+      { sp:'B', text:'De {derde} en belangrijkste maaltijd voor {ons} is het {avondeten}, om ongeveer zes uur. Dat is meestal een {warme} maaltijd. Vroeger {aten} we vooral groente en aardappelen met vlees, {vis} of kip. Maar nu eten we ook {pasta}, rijst, en veel andere producten. Meestal {drinken} we daar water {bij}.' },
+      { sp:'A', text:'Dus jullie hebben {maar} één warme maaltijd? Dat {verbaast} me. En zo {vroeg}! Bij ons eten we veel {later}.' },
+      { sp:'B', text:'Ja, {misschien} is dat {typisch} Nederlands. Maar {vertel} eens, wat eten jullie? En wat {vind} jij lekker?' },
+    ],
+  },
+  {
+    id: 'les9', topic: 'Les 9 — Hoe kom je naar de les?',
+    lines: [
+      { sp:'A', text:'Katja, vertel eens, hoe ben jij naar de les {gekomen}?' },
+      { sp:'B', text:'Met de bus. Ik ben bij het station {uitgestapt}. Van het station ben ik {lopend} naar school {gegaan}.' },
+      { sp:'A', text:'Hoe lang {duurde} de reis? Hoe lang heb je erover {gedaan}?' },
+      { sp:'B', text:'Ik heb er een half uur over {gedaan}. Soms kom ik met de {fiets}. Dat is {sneller} dan met de bus! {Bovendien} is het meestal druk in de bus. Dan kan ik niet {zitten}. De bus heeft ook vaak {vertraging}. Hij is dan te {laat}. En ik kom dan ook niet op {tijd}! Dat vind ik {vervelend}.' },
+      { sp:'A', text:'Waarom kom je niet elke dag met de {fiets}?' },
+      { sp:'B', text:'Nou, omdat het hier altijd {regent}. En als je in de {regen} fietst, {word} je nat. Dat is een {nadeel}. Dan {neem} ik liever de bus.' },
+      { sp:'A', text:'En wie komt {er} met de auto? Heeft er iemand een auto? Jij Lisa?' },
+      { sp:'C', text:'Ja, ik meneer. Ik heb een {auto}. Kijk, daar staat hij: die {kleine} witte daar. Ik kan niet {zonder}. Er komt geen bus bij {mij} in de {buurt}. Met de auto kan ik {overal} naartoe. En het is {sneller}. Ik {hoef} nooit te {wachten}.' },
+      { sp:'A', text:'Behalve als je in de {file} staat. \u2019s Ochtends is er altijd file.' },
+      { sp:'C', text:'Ja, dat is {waar}. Maar in de auto heb je meer {ruimte}. Er zitten geen andere mensen {in}. Je {bent} alleen. Je kunt naar {radio} luisteren.' },
+      { sp:'A', text:'Ja, dat is {wel} een voordeel, maar de bus is misschien {goedkoper}.' },
+      { sp:'N', text:'(De les is al een kwartier {bezig}. Fred komt binnen.)' },
+      { sp:'C', text:'Goedemorgen, meneer!' },
+      { sp:'A', text:'Goedemorgen?! Goedemiddag! Waarom ben je zo {laat}? Je woont niet {ver} weg. Het is maar vijf {minuten} met de fiets. Dat is dus {dichtbij}.' },
+      { sp:'C', text:'Ja, met de fiets ben ik hier {binnen} vijf minuten. Maar vanochtend was mijn fiets {kapot}. Daarom {moest} ik lopen. Dan doe ik er {langer} over.' },
+      { sp:'A', text:'Maar gisteren was je ook te laat. Was je fiets gisteren ook {kapot}?' },
+      { sp:'C', text:'Nee, gisteren was de {brug} open. Dat kost ook veel tijd. Daarom was ik te {laat}.' },
+      { sp:'N', text:'{Sommige} mensen hebben nooit {geluk}!' },
+    ],
+  },
+];
+
+/* ===================================================================
+   TAB SWITCHING
+   =================================================================== */
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.target).classList.add('active');
+  });
+});
+
+/* ===================================================================
+   VOCAB TRAINER LOGIC
+   =================================================================== */
+let vocabQueue = [];
+let vocabIndex = 0;
+let vocabRight = 0;
+let vocabWrong = 0;
+let vocabAnswered = false;
+
+const vocabLessonSel = document.getElementById('vocabLesson');
+const englishWordEl = document.getElementById('englishWord');
+const wordTypeEl = document.getElementById('wordType');
+const vocabInput = document.getElementById('vocabInput');
+const vocabFeedback = document.getElementById('vocabFeedback');
+const vocabCounter = document.getElementById('vocabCounter');
+const vocabFill = document.getElementById('vocabFill');
+const vocabScore = document.getElementById('vocabScore');
+
+function buildVocabQueue() {
+  const sel = vocabLessonSel.value;
+  let pool;
+  if (sel === 'all') pool = vocabulary.slice();
+  else if (sel === '89') pool = vocabulary.filter(v => v.lesson === 8 || v.lesson === 9);
+  else pool = vocabulary.filter(v => v.lesson === parseInt(sel));
+  // Shuffle
+  pool = pool.slice().sort(() => Math.random() - 0.5);
+  vocabQueue = pool;
+  vocabIndex = 0;
+  vocabRight = 0;
+  vocabWrong = 0;
+  showVocabWord();
+  updateVocabScore();
+}
+
+function normalize(s) {
+  return (s || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+    .replace(/[.,!?;:"]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
+function showVocabWord() {
+  vocabAnswered = false;
+  vocabInput.value = '';
+  vocabInput.className = 'vocab-input';
+  vocabInput.disabled = false;
+  vocabFeedback.innerHTML = '';
+  if (vocabIndex >= vocabQueue.length) {
+    englishWordEl.textContent = '🎉 Klaar!';
+    wordTypeEl.textContent = '';
+    vocabInput.style.display = 'none';
+    vocabCounter.textContent = `Alle ${vocabQueue.length} woorden gedaan`;
+    vocabFill.style.width = '100%';
+    vocabFeedback.innerHTML = `<span class="correct-answer">Eindscore: ${vocabRight} goed, ${vocabWrong} fout (${Math.round(vocabRight/(vocabQueue.length||1)*100)}%)</span>`;
+    return;
+  }
+  vocabInput.style.display = '';
+  const w = vocabQueue[vocabIndex];
+  englishWordEl.textContent = w.en;
+  wordTypeEl.textContent = w.type ? `(${w.type})` : '';
+  vocabCounter.textContent = `Woord ${vocabIndex + 1} van ${vocabQueue.length}`;
+  vocabFill.style.width = (vocabIndex / vocabQueue.length * 100) + '%';
+  vocabInput.focus();
+}
+
+function checkVocab() {
+  if (vocabAnswered) {
+    // Move to next
+    vocabIndex++;
+    showVocabWord();
+    return;
+  }
+  const w = vocabQueue[vocabIndex];
+  if (!w) return;
+  const user = normalize(vocabInput.value);
+  if (!user) return;
+  const answers = [normalize(w.nl), ...((w.alt||[]).map(normalize))];
+  const ok = answers.includes(user);
+  vocabAnswered = true;
+  vocabInput.disabled = true;
+  if (ok) {
+    vocabRight++;
+    vocabInput.classList.add('correct');
+    vocabFeedback.innerHTML = `<span class="correct-answer">✓ Goed!</span>`;
+  } else {
+    vocabWrong++;
+    vocabInput.classList.add('incorrect');
+    const altText = (w.alt && w.alt.length) ? ` (ook goed: ${w.alt.join(', ')})` : '';
+    vocabFeedback.innerHTML = `<span class="wrong-note">✗ Fout.</span> Het juiste woord is: <span class="correct-answer">${w.nl}</span>${altText}`;
+  }
+  updateVocabScore();
+  document.getElementById('vocabCheck').textContent = 'Volgende →';
+}
+
+function updateVocabScore() {
+  vocabScore.textContent = `Goed: ${vocabRight} · Fout: ${vocabWrong}`;
+}
+
+document.getElementById('vocabCheck').addEventListener('click', () => {
+  checkVocab();
+  if (!vocabAnswered) document.getElementById('vocabCheck').textContent = 'Controleer';
+  else document.getElementById('vocabCheck').textContent = 'Volgende →';
+});
+
+document.getElementById('vocabSkip').addEventListener('click', () => {
+  if (!vocabAnswered) {
+    const w = vocabQueue[vocabIndex];
+    vocabWrong++;
+    updateVocabScore();
+    vocabFeedback.innerHTML = `Overgeslagen. Het woord is: <span class="correct-answer">${w.nl}</span>`;
+  }
+  vocabIndex++;
+  document.getElementById('vocabCheck').textContent = 'Controleer';
+  showVocabWord();
+});
+
+vocabInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    checkVocab();
+    document.getElementById('vocabCheck').textContent = vocabAnswered ? 'Volgende →' : 'Controleer';
+  }
+});
+
+vocabLessonSel.addEventListener('change', () => {
+  document.getElementById('vocabCheck').textContent = 'Controleer';
+  buildVocabQueue();
+});
+document.getElementById('restartVocab').addEventListener('click', () => {
+  document.getElementById('vocabCheck').textContent = 'Controleer';
+  buildVocabQueue();
+});
+
+/* ===================================================================
+   GAP FILL LOGIC
+   =================================================================== */
+let currentText = null;
+let isChecked = false;
+
+const topicSelect = document.getElementById('topicSelect');
+texts.forEach(t => {
+  const opt = document.createElement('option');
+  opt.value = t.id;
+  opt.textContent = t.topic;
+  topicSelect.appendChild(opt);
+});
+
+const difficultySlider = document.getElementById('difficulty');
+const difficultyValue = document.getElementById('difficultyValue');
+difficultySlider.addEventListener('input', () => {
+  difficultyValue.textContent = difficultySlider.value;
+});
+
+function tokenize(text) {
+  const tokens = [];
+  const regex = /\{([^}]+)\}|([^{]+)/g;
+  let m;
+  while ((m = regex.exec(text)) !== null) {
+    if (m[1] !== undefined) tokens.push({ type:'blankable', text:m[1] });
+    else tokens.push({ type:'fixed', text:m[2] });
+  }
+  return tokens;
+}
+
+function pickText(forceId) {
+  if (forceId && forceId !== 'random') return texts.find(t => t.id === forceId);
+  const pool = texts.filter(t => !currentText || t.id !== currentText.id);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function renderText(textObj) {
+  currentText = textObj;
+  isChecked = false;
+  document.getElementById('topicBadge').textContent = textObj.topic;
+  document.getElementById('resultBar').classList.remove('show');
+
+  const container = document.getElementById('textBlock');
+  container.innerHTML = '';
+
+  const allBlankables = [];
+  const parsedLines = textObj.lines.map((line, lineIdx) => {
+    const tokens = tokenize(line.text);
+    tokens.forEach((tok, tokenIdx) => {
+      if (tok.type === 'blankable') allBlankables.push({ lineIdx, tokenIdx });
+    });
+    return tokens;
+  });
+
+  const targetCount = Math.min(parseInt(difficultySlider.value), allBlankables.length);
+  const shuffled = allBlankables.slice().sort(() => Math.random() - 0.5);
+  const chosenSet = new Set(shuffled.slice(0, targetCount).map(c => `${c.lineIdx}_${c.tokenIdx}`));
+
+  parsedLines.forEach((tokens, lineIdx) => {
+    const lineEl = document.createElement('p');
+    const line = textObj.lines[lineIdx];
+    if (line.sp === 'A') {
+      const p = document.createElement('span'); p.textContent='> '; p.style.color='#1a7a3e'; p.style.fontWeight='700'; lineEl.appendChild(p);
+    } else if (line.sp === 'B') {
+      const p = document.createElement('span'); p.textContent='« '; p.style.color='#b85a00'; p.style.fontWeight='700'; lineEl.appendChild(p);
+    } else if (line.sp === 'C') {
+      const p = document.createElement('span'); p.textContent='» '; p.style.color='#1565c0'; p.style.fontWeight='700'; lineEl.appendChild(p);
+    }
+    tokens.forEach((tok, tokenIdx) => {
+      const key = `${lineIdx}_${tokenIdx}`;
+      if (tok.type === 'blankable' && chosenSet.has(key)) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'gap-input';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.dataset.answer = tok.text;
+        const len = Math.max(tok.text.length, 4);
+        input.style.width = (len * 10 + 14) + 'px';
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const inputs = Array.from(container.querySelectorAll('.gap-input'));
+            const idx = inputs.indexOf(input);
+            if (idx < inputs.length - 1) inputs[idx + 1].focus();
+            else checkGapAnswers();
+          }
+        });
+        lineEl.appendChild(input);
+      } else {
+        lineEl.appendChild(document.createTextNode(tok.text));
+      }
+    });
+    container.appendChild(lineEl);
+  });
+
+  document.getElementById('gapStats').textContent = `${chosenSet.size} gaten in te vullen`;
+  const firstInput = container.querySelector('.gap-input');
+  if (firstInput) firstInput.focus();
+}
+
+function checkGapAnswers() {
+  if (isChecked) return;
+  isChecked = true;
+  const inputs = document.querySelectorAll('#textBlock .gap-input');
+  let correct = 0;
+  const total = inputs.length;
+  inputs.forEach(input => {
+    const user = normalize(input.value);
+    const ans = normalize(input.dataset.answer);
+    const ok = user && user === ans;
+    input.disabled = true;
+    if (ok) { input.classList.add('correct'); correct++; }
+    else {
+      input.classList.add('incorrect');
+      const c = document.createElement('span');
+      c.className = 'gap-correction';
+      c.textContent = input.dataset.answer;
+      input.after(c);
+    }
+  });
+  const resultBar = document.getElementById('resultBar');
+  const scoreEl = document.getElementById('resultScore');
+  const pctEl = document.getElementById('resultPct');
+  const titleEl = document.getElementById('resultTitle');
+  const pct = total > 0 ? Math.round((correct/total)*100) : 0;
+  scoreEl.textContent = `${correct} / ${total}`;
+  pctEl.textContent = `${pct}%`;
+  scoreEl.classList.remove('bad','medium');
+  if (pct < 60) { scoreEl.classList.add('bad'); titleEl.textContent='Blijf oefenen! 💪'; }
+  else if (pct < 80) { scoreEl.classList.add('medium'); titleEl.textContent='Goed bezig! 👍'; }
+  else if (pct < 100) titleEl.textContent='Heel goed! 🎉';
+  else titleEl.textContent='Perfect! 🏆';
+  resultBar.classList.add('show');
+  resultBar.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+document.getElementById('checkBtn').addEventListener('click', checkGapAnswers);
+function newGapExercise() {
+  renderText(pickText(topicSelect.value));
+  document.getElementById('gapfill').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+document.getElementById('newBtn').addEventListener('click', newGapExercise);
+document.getElementById('newAfterBtn').addEventListener('click', newGapExercise);
+topicSelect.addEventListener('change', newGapExercise);
+
+/* ===================================================================
+   START
+   =================================================================== */
+buildVocabQueue();
+renderText(pickText('random'));
+</script>
+</body>
+</html>
